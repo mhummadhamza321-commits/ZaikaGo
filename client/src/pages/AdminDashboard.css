@@ -1,0 +1,629 @@
+/* =================================
+    ADMIN DASHBOARD
+================================= */
+
+.admin-dashboard-page {
+    min-height: 100vh;
+    padding: 75px 20px 90px;
+    color: #f5f5f5;
+    background:
+        radial-gradient(ellipse at top left,
+            rgba(255, 159, 28, 0.06),
+            transparent 35%),
+        #080707;
+}
+
+.admin-dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =================================
+    DASHBOARD HEADER
+================================= */
+
+.admin-dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.admin-dashboard-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #ff9f1c;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.admin-dashboard-header h1 {
+    margin: 0 0 12px;
+    color: #ffffff;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.admin-dashboard-header p {
+    margin: 0;
+    color: #a79d9d;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.admin-dashboard-date {
+    padding: 12px 18px;
+    color: #ffb443;
+    background: #130d0d;
+    border: 1px solid rgba(255, 159, 28, 0.2);
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+/* =================================
+    REVENUE OVERVIEW
+================================= */
+
+.admin-revenue-overview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 42px;
+}
+
+.admin-revenue-card {
+    padding: 27px;
+    background: linear-gradient(145deg, #20150d, #130d0d);
+    border: 1px solid rgba(255, 159, 28, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.admin-revenue-card>span {
+    color: #c2b8b8;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.admin-revenue-card h2 {
+    margin: 15px 0 8px;
+    color: #ff9f1c;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.admin-revenue-card p {
+    margin: 0;
+    color: #968989;
+    font-size: 0.78rem;
+}
+
+/* =================================
+    SECTION HEADINGS
+================================= */
+
+.admin-summary-section,
+.admin-chart-section {
+    margin-bottom: 42px;
+}
+
+.admin-section-heading {
+    margin-bottom: 20px;
+}
+
+.admin-section-heading h2 {
+    margin: 0 0 7px;
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.admin-section-heading p {
+    margin: 0;
+    color: #968989;
+    font-size: 0.84rem;
+}
+
+/* =================================
+    ORDER SUMMARY CARDS
+================================= */
+
+.admin-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.admin-summary-card {
+    padding: 21px;
+    background: #130d0d;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 13px;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.admin-summary-card:hover {
+    border-color: rgba(255, 159, 28, 0.35);
+    transform: translateY(-3px);
+}
+
+.admin-summary-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: #a79d9d;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.admin-summary-icon {
+    font-size: 1.35rem;
+}
+
+.admin-summary-card>strong {
+    display: block;
+    margin-top: 17px;
+    color: #ff9f1c;
+    font-size: 1.9rem;
+    font-weight: 800;
+}
+
+/* =================================
+    CHART PANELS
+================================= */
+
+.admin-chart-section {
+    padding: 25px;
+    background: linear-gradient(145deg, #171010, #100b0b);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 17px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.admin-chart-section .admin-section-heading {
+    margin-bottom: 25px;
+}
+
+.admin-chart-empty {
+    padding: 25px 10px;
+    color: #968989;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+/* =================================
+    DAILY ORDERS CHART
+================================= */
+
+.admin-daily-chart {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 15px;
+    min-height: 230px;
+    padding: 15px 5px 0;
+    border-bottom: 1px solid #302222;
+}
+
+.admin-daily-chart-column {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    min-width: 0;
+    height: 210px;
+}
+
+.admin-daily-chart-column>strong {
+    color: #ffb443;
+    font-size: 0.78rem;
+}
+
+.admin-daily-bar-area {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: min(55px, 100%);
+    height: 155px;
+    overflow: hidden;
+    border-radius: 8px 8px 0 0;
+    background: #211611;
+}
+
+.admin-daily-bar {
+    width: 100%;
+    min-height: 3px;
+    background: linear-gradient(180deg, #ffb443, #ff9f1c);
+    border-radius: 7px 7px 0 0;
+    transition: height 0.35s ease;
+}
+
+.admin-daily-chart-column>span {
+    color: #a79d9d;
+    font-size: 0.7rem;
+    white-space: nowrap;
+}
+
+/* =================================
+    BEST-SELLING FOODS
+================================= */
+
+.admin-best-selling-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-best-selling-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 5px;
+    border-bottom: 1px solid #302222;
+}
+
+.admin-best-selling-item:last-child {
+    border-bottom: none;
+}
+
+.admin-food-rank {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    color: #ff9f1c;
+    background: rgba(255, 159, 28, 0.1);
+    border: 1px solid rgba(255, 159, 28, 0.2);
+    border-radius: 9px;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.admin-food-name {
+    flex: 1;
+    min-width: 0;
+    color: #e5dddd;
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.admin-best-selling-item>strong {
+    color: #ffb443;
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+
+/* =================================
+    REVENUE BY STATUS
+================================= */
+
+.admin-status-revenue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.admin-status-revenue-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.admin-status-revenue-info>strong {
+    color: #e5dddd;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.admin-status-revenue-info>span {
+    color: #ffb443;
+    font-size: 0.84rem;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.admin-revenue-bar-track {
+    height: 10px;
+    overflow: hidden;
+    background: #292020;
+    border-radius: 20px;
+}
+
+.admin-revenue-bar {
+    height: 100%;
+    min-width: 3px;
+    background: linear-gradient(90deg, #ff9f1c, #ffb443);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* =================================
+    ERROR & LOADING STATES
+================================= */
+
+.admin-dashboard-loading {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ff9f1c;
+    background: #080707;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.admin-dashboard-error {
+    margin-bottom: 25px;
+    padding: 15px 18px;
+    color: #ffaaaa;
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: 10px;
+    font-size: 0.88rem;
+}
+
+/* =================================
+    DASHBOARD HEADER ACTIONS
+================================= */
+
+.admin-dashboard-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.admin-refresh-button {
+    padding: 12px 18px;
+    color: #160e06;
+    background: #ff9f1c;
+    border: 1px solid #ff9f1c;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.admin-refresh-button:hover:not(:disabled) {
+    background: #ffb443;
+    transform: translateY(-2px);
+}
+
+.admin-refresh-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =================================
+    RECENT ORDERS
+================================= */
+
+.admin-recent-orders-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.admin-view-all-link {
+    color: #ffb443;
+    font-size: 0.82rem;
+    font-weight: 750;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.admin-view-all-link:hover {
+    color: #ffffff;
+}
+
+.admin-recent-orders-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-recent-order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 18px 5px;
+    border-bottom: 1px solid #302222;
+}
+
+.admin-recent-order-item:last-child {
+    border-bottom: none;
+}
+
+.admin-recent-order-main {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.admin-recent-order-main>strong {
+    color: #ffb443;
+    font-size: 0.87rem;
+}
+
+.admin-recent-order-main>span {
+    color: #f5f5f5;
+    font-size: 0.9rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.admin-recent-order-main>small {
+    color: #968989;
+    font-size: 0.75rem;
+}
+
+.admin-recent-order-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.admin-order-status {
+    display: inline-flex;
+    padding: 7px 11px;
+    border: 1px solid transparent;
+    border-radius: 30px;
+    font-size: 0.72rem;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.admin-order-status.pending {
+    color: #ffca72;
+    background: rgba(255, 159, 28, 0.1);
+    border-color: rgba(255, 159, 28, 0.2);
+}
+
+.admin-order-status.preparing {
+    color: #7dc5ff;
+    background: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.2);
+}
+
+.admin-order-status.out-for-delivery {
+    color: #c4a4ff;
+    background: rgba(139, 92, 246, 0.12);
+    border-color: rgba(139, 92, 246, 0.2);
+}
+
+.admin-order-status.delivered {
+    color: #6ee7a0;
+    background: rgba(34, 197, 94, 0.1);
+    border-color: rgba(34, 197, 94, 0.2);
+}
+
+.admin-order-status.cancelled {
+    color: #ff9292;
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+.admin-recent-order-total {
+    color: #ff9f1c;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.admin-manage-order-link {
+    padding: 8px 13px;
+    color: #ffb443;
+    background: rgba(255, 159, 28, 0.08);
+    border: 1px solid rgba(255, 159, 28, 0.2);
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 750;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.admin-manage-order-link:hover {
+    color: #160e06;
+    background: #ff9f1c;
+    border-color: #ff9f1c;
+}
+
+/* =================================
+    RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 767px) {
+    .admin-dashboard-page {
+        padding: 50px 15px 65px;
+    }
+
+    .admin-dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-dashboard-header-actions {
+        align-items: flex-start;
+    }
+
+    .admin-revenue-overview {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .admin-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .admin-summary-card {
+        padding: 16px;
+    }
+
+    .admin-summary-card>strong {
+        font-size: 1.6rem;
+    }
+
+    .admin-chart-section {
+        padding: 20px 16px;
+    }
+
+    .admin-daily-chart {
+        gap: 8px;
+    }
+
+    .admin-daily-chart-column>span {
+        font-size: 0.62rem;
+    }
+
+    .admin-recent-order-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-recent-order-actions {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .admin-summary-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .admin-summary-card-top {
+        align-items: flex-start;
+        font-size: 0.7rem;
+    }
+
+    .admin-status-revenue-info {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .admin-food-name {
+        font-size: 0.82rem;
+    }
+
+    .admin-recent-order-actions {
+        gap: 9px;
+    }
+}

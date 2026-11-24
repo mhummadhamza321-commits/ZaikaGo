@@ -1,0 +1,411 @@
+/* ==========================================
+   1. Foods Page
+========================================== */
+
+.foods-page {
+    min-height: 100vh;
+    padding: 65px 20px 90px;
+    background: #080707;
+    color: #f8f8f8;
+}
+
+/* ==========================================
+   2. Foods Header
+========================================== */
+
+.foods-header {
+    padding: 25px 10px 40px;
+}
+
+.foods-tagline {
+    display: inline-block;
+    padding: 9px 19px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 159, 28, 0.25);
+    border-radius: 30px;
+    background: rgba(255, 159, 28, 0.09);
+    color: #ffb443;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.foods-header h1 {
+    margin-bottom: 15px;
+    color: #ffffff;
+    font-size: clamp(2.3rem, 5vw, 3.5rem);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+}
+
+.foods-header h1 span {
+    color: #ff9f1c;
+}
+
+.foods-header p {
+    max-width: 620px;
+    margin: 0 auto;
+    color: #aaa2a2;
+    font-size: 1.02rem;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   3. Search & Category Filters
+========================================== */
+
+.foods-filters {
+    max-width: 1050px;
+    margin: 0 auto 45px;
+    padding: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+    background: #100b0b;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.foods-search-wrapper {
+    position: relative;
+}
+
+.foods-search-icon {
+    position: absolute;
+    top: 50%;
+    left: 17px;
+    z-index: 2;
+    color: #ff9f1c;
+    font-size: 1.7rem;
+    line-height: 1;
+    transform: translateY(-55%);
+}
+
+.foods-filters .foods-search,
+.foods-filters .foods-category-select {
+    min-height: 52px;
+    border: 1px solid #352727;
+    border-radius: 11px;
+    background-color: #171010;
+    color: #ffffff;
+    font-size: 0.93rem;
+    box-shadow: none;
+}
+
+.foods-filters .foods-search {
+    padding-left: 48px;
+}
+
+.foods-filters .foods-search::placeholder {
+    color: #827777;
+}
+
+.foods-filters .foods-search:focus,
+.foods-filters .foods-category-select:focus {
+    border-color: #ff9f1c;
+    box-shadow: 0 0 0 3px rgba(255, 159, 28, 0.12);
+}
+
+.foods-filters .foods-category-select {
+    cursor: pointer;
+    color-scheme: dark;
+}
+
+.foods-results {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    color: #aaa2a2;
+    font-size: 0.88rem;
+}
+
+.foods-results strong {
+    color: #ffb443;
+}
+
+.foods-clear-button {
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    color: #ffb443;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.foods-clear-button:hover {
+    color: #ffffff;
+}
+
+/* ==========================================
+   4. Food Menu Cards
+========================================== */
+
+.foods-grid {
+    margin-top: 5px;
+}
+
+.food-menu-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #302020;
+    border-radius: 18px;
+    background: #130d0d;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.food-menu-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(255, 159, 28, 0.55);
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.4);
+}
+
+.food-menu-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.food-menu-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: #211515;
+}
+
+.food-menu-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.food-menu-card:hover .food-menu-image img {
+    transform: scale(1.07);
+}
+
+.food-menu-category {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 159, 28, 0.3);
+    border-radius: 20px;
+    background: rgba(8, 7, 7, 0.85);
+    color: #ffb443;
+    font-size: 0.72rem;
+    font-weight: 700;
+    backdrop-filter: blur(8px);
+}
+
+.food-menu-content {
+    padding: 18px 18px 8px;
+}
+
+.food-menu-content h3 {
+    margin-bottom: 9px;
+    color: #ffffff;
+    font-size: 1.08rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.food-menu-content p {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0;
+    color: #a99e9e;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+/* ==========================================
+   5. Price & Add to Cart
+========================================== */
+
+.food-menu-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding: 16px 18px 18px;
+}
+
+.food-menu-price {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.food-menu-price span {
+    color: #887c7c;
+    font-size: 0.75rem;
+}
+
+.food-menu-price strong {
+    color: #ffb443;
+    font-size: 1.13rem;
+    font-weight: 800;
+}
+
+.food-cart-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 105px;
+    padding: 10px 14px;
+    border: 1px solid #ff9f1c;
+    border-radius: 9px;
+    background: #ff9f1c;
+    color: #160d05;
+    font-size: 0.87rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.food-cart-button span {
+    font-size: 1.15rem;
+    line-height: 1;
+}
+
+.food-cart-button:hover {
+    border-color: #ffb443;
+    background: #ffb443;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   6. Loading, Error & Empty States
+========================================== */
+
+.foods-message {
+    padding: 65px 15px;
+    text-align: center;
+    color: #aaa2a2;
+}
+
+.foods-message h3 {
+    margin-bottom: 12px;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.foods-message p {
+    line-height: 1.7;
+}
+
+.foods-loader {
+    width: 45px;
+    height: 45px;
+    margin: 0 auto 20px;
+    border: 4px solid #352727;
+    border-top-color: #ff9f1c;
+    border-radius: 50%;
+    animation: foods-spin 0.8s linear infinite;
+}
+
+@keyframes foods-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.foods-empty-icon {
+    margin-bottom: 15px;
+    font-size: 3rem;
+}
+
+.foods-retry-button {
+    margin-top: 12px;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #ff9f1c;
+    color: #160d05;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.foods-retry-button:hover {
+    background: #ffb443;
+}
+
+.foods-error {
+    color: #ff8585;
+}
+
+/* ==========================================
+   7. Responsive Design
+========================================== */
+
+@media (max-width: 768px) {
+    .foods-page {
+        padding: 45px 15px 65px;
+    }
+
+    .foods-header {
+        padding-bottom: 30px;
+    }
+
+    .foods-filters {
+        padding: 16px;
+        margin-bottom: 32px;
+    }
+
+    .food-menu-image {
+        height: 205px;
+    }
+}
+
+@media (max-width: 480px) {
+    .foods-page {
+        padding: 35px 12px 55px;
+    }
+
+    .foods-header h1 {
+        font-size: 2rem;
+    }
+
+    .foods-header p {
+        font-size: 0.9rem;
+    }
+
+    .foods-tagline {
+        font-size: 0.7rem;
+    }
+
+    .foods-filters {
+        padding: 13px;
+    }
+
+    .food-menu-image {
+        height: 190px;
+    }
+
+    .food-menu-content {
+        padding: 15px 15px 7px;
+    }
+
+    .food-menu-bottom {
+        padding: 13px 15px 15px;
+    }
+
+    .food-cart-button {
+        min-width: 95px;
+        padding: 9px 11px;
+    }
+}

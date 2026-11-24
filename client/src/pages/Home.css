@@ -1,0 +1,931 @@
+/* ==========================================
+   2. ZaikaGo Premium Hero Section
+   ========================================== */
+
+.hero-section {
+    position: relative;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 70px 5%;
+    overflow: hidden;
+    isolation: isolate;
+    color: #ffffff;
+    background:
+        radial-gradient(ellipse at 80% 45%, rgba(125, 12, 12, 0.55), transparent 55%),
+        linear-gradient(110deg, #050505 10%, #160606 55%, #390808 100%);
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 75% 20%, rgba(255, 71, 87, 0.12), transparent 30%),
+        linear-gradient(0deg, rgba(0, 0, 0, 0.45), transparent 35%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    max-width: 550px;
+}
+
+.hero-eyebrow {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #ffad32;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.hero-title {
+    color: #ffffff;
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.13;
+    letter-spacing: -1.5px;
+    margin-bottom: 22px;
+}
+
+.hero-title span {
+    color: #ff9f1c;
+}
+
+.hero-text {
+    max-width: 470px;
+    color: #d0caca;
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 32px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.hero-button,
+.hero-menu-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.hero-button {
+    background: #ff9f1c;
+    color: #ffffff;
+    border: 1px solid #ff9f1c;
+}
+
+.hero-button:hover {
+    background: #ffb443;
+    border-color: #ffb443;
+    color: #17100a;
+    transform: translateY(-3px);
+}
+
+.hero-menu-button {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.hero-menu-button:hover {
+    background: #ffffff;
+    color: #1a1010;
+    transform: translateY(-3px);
+}
+
+.hero-delivery {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 38px;
+}
+
+.delivery-icon {
+    font-size: 35px;
+}
+
+.hero-delivery strong {
+    display: block;
+    color: #ffffff;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.hero-delivery p {
+    color: #bdb3b3;
+    font-size: 12px;
+    margin: 0;
+}
+
+.hero-image {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    max-width: 620px;
+    max-height: 520px;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.55));
+    animation: heroFloat 4s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* Responsive Hero */
+
+@media (max-width: 992px) {
+    .hero-section {
+        min-height: 580px;
+        padding: 60px 5%;
+        gap: 20px;
+    }
+
+    .hero-title {
+        font-size: clamp(2.4rem, 5vw, 3.5rem);
+    }
+
+    .hero-image img {
+        max-height: 420px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 65px 6% 45px;
+        gap: 25px;
+    }
+
+    .hero-content {
+        max-width: 600px;
+    }
+
+    .hero-text {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-delivery {
+        justify-content: center;
+    }
+
+    .hero-image img {
+        max-height: 350px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        padding: 50px 20px 35px;
+        min-height: auto;
+    }
+
+    .hero-title {
+        font-size: 2.35rem;
+        letter-spacing: -0.8px;
+    }
+
+    .hero-text {
+        font-size: 14px;
+    }
+
+    .hero-button,
+    .hero-menu-button {
+        padding: 12px 18px;
+        font-size: 13px;
+    }
+
+    .hero-image img {
+        max-height: 280px;
+    }
+}
+
+
+
+
+/* ==========================================
+   3. ZaikaGo Premium Category Section
+   ========================================== */
+
+.category-section {
+    padding: 85px 20px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(100, 20, 15, 0.2), transparent 45%),
+        #100b0b;
+}
+
+.category-section .section-title {
+    color: #ffffff;
+    text-align: center;
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.category-section .section-subtitle {
+    color: #bdb3b3;
+    text-align: center;
+    margin-bottom: 45px;
+    font-size: 1rem;
+}
+
+.category-link {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.category-card {
+    position: relative;
+    height: 300px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #1e1414;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 0.9) 0%,
+            rgba(0, 0, 0, 0.25) 55%,
+            transparent 100%);
+    transition: background 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-9px);
+    border-color: rgba(255, 159, 28, 0.5);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.category-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.category-card:hover .category-img {
+    transform: scale(1.08);
+}
+
+.category-card h3 {
+    position: absolute;
+    z-index: 2;
+    left: 20px;
+    right: 20px;
+    bottom: 18px;
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: 750;
+    text-align: center;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.category-card:hover h3 {
+    color: #ff9f1c;
+}
+
+@media (max-width: 768px) {
+    .category-section {
+        padding: 65px 18px;
+    }
+
+    .category-card {
+        height: 260px;
+    }
+}
+
+@media (max-width: 480px) {
+    .category-section {
+        padding: 55px 15px;
+    }
+
+    .category-card {
+        height: 230px;
+    }
+
+    .category-card h3 {
+        font-size: 1.2rem;
+    }
+}
+
+
+
+/* ==========================================
+   4. ZaikaGo Premium Popular Foods Section
+   ========================================== */
+
+.popular-foods-section {
+    width: 100%;
+    padding: 85px 20px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(100, 20, 15, 0.18), transparent 45%),
+        #080707;
+}
+
+.popular-foods-section .section-title {
+    color: #ffffff;
+    text-align: center;
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.popular-foods-section .section-subtitle {
+    color: #bdb3b3;
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.food-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #181111;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.food-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 159, 28, 0.45);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+}
+
+.food-card-link {
+    display: block;
+    flex: 1;
+    color: inherit;
+    text-decoration: none;
+}
+
+.food-card-link:hover {
+    color: inherit;
+}
+
+.food-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: #241818;
+}
+
+.food-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.food-card:hover .food-image img {
+    transform: scale(1.07);
+}
+
+.food-content {
+    padding: 20px 18px 10px;
+    display: flex;
+    flex-direction: column;
+    min-height: 125px;
+}
+
+.food-content h3 {
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 750;
+    margin-bottom: 10px;
+}
+
+.food-content p {
+    color: #bdb3b3;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.food-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding: 12px 18px 18px;
+}
+
+.food-price {
+    color: #ff9f1c;
+    font-size: 1.15rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.food-button {
+    padding: 10px 15px;
+    border: 1px solid #ff9f1c;
+    border-radius: 25px;
+    background: #ff9f1c;
+    color: #17100a;
+    font-size: 0.85rem;
+    font-weight: 750;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.food-button:hover {
+    background: #ffb443;
+    border-color: #ffb443;
+    transform: translateY(-2px);
+}
+
+.popular-foods-section .btn-dark {
+    padding: 12px 30px;
+    border: 1px solid #ff9f1c;
+    border-radius: 30px;
+    background: transparent;
+    color: #ff9f1c;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.popular-foods-section .btn-dark:hover {
+    background: #ff9f1c;
+    color: #17100a;
+    border-color: #ff9f1c;
+}
+
+@media (max-width: 768px) {
+    .popular-foods-section {
+        padding: 65px 18px;
+    }
+
+    .food-image {
+        height: 210px;
+    }
+}
+
+@media (max-width: 480px) {
+    .popular-foods-section {
+        padding: 55px 15px;
+    }
+
+    .food-image {
+        height: 220px;
+    }
+}
+
+
+
+/* ==========================================
+   5. ZaikaGo Premium CTA Section
+   ========================================== */
+
+.cta-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 100px 20px;
+    text-align: center;
+
+    background:
+        radial-gradient(ellipse at 50% 50%,
+            rgba(255, 111, 0, 0.17),
+            transparent 60%),
+        linear-gradient(135deg, #100909, #1c0b08, #080707);
+}
+
+.cta-section::before,
+.cta-section::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(255, 159, 28, 0.12);
+    border-radius: 50%;
+}
+
+.cta-section::before {
+    top: -150px;
+    left: -100px;
+}
+
+.cta-section::after {
+    right: -100px;
+    bottom: -150px;
+}
+
+.cta-container {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.cta-eyebrow {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #ff9f1c;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.cta-section h2 {
+    color: #ffffff;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 850;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.cta-section h2 span {
+    color: #ff9f1c;
+}
+
+.cta-section p {
+    max-width: 620px;
+    margin: 0 auto 32px;
+    color: #c5baba;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px 32px;
+
+    background: #ff9f1c;
+    border: 1px solid #ff9f1c;
+    border-radius: 35px;
+
+    color: #17100a;
+    font-size: 1rem;
+    font-weight: 800;
+    text-decoration: none;
+
+    box-shadow: 0 8px 25px rgba(255, 159, 28, 0.2);
+
+    transition: all 0.3s ease;
+}
+
+.cta-button span {
+    font-size: 1.3rem;
+    transition: transform 0.3s ease;
+}
+
+.cta-button:hover {
+    background: #ffb443;
+    border-color: #ffb443;
+    color: #17100a;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(255, 159, 28, 0.3);
+}
+
+.cta-button:hover span {
+    transform: translateX(5px);
+}
+
+.cta-note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+
+    color: #bdb3b3;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.cta-dot {
+    color: #ff9f1c;
+    margin: 0 5px;
+}
+
+/* Responsive CTA */
+
+@media (max-width: 768px) {
+    .cta-section {
+        padding: 75px 20px;
+    }
+
+    .cta-section p {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .cta-section {
+        padding: 60px 18px;
+    }
+
+    .cta-eyebrow {
+        font-size: 11px;
+    }
+
+    .cta-section h2 {
+        font-size: 2rem;
+    }
+
+    .cta-button {
+        padding: 13px 25px;
+        font-size: 0.9rem;
+    }
+
+    .cta-note {
+        font-size: 0.78rem;
+        gap: 7px;
+    }
+}
+
+/* ==========================================
+   6. ZaikaGo Premium Footer Section
+   ========================================== */
+
+.footer-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 75px 20px 25px;
+    background:
+        radial-gradient(ellipse at 80% 0%, rgba(100, 20, 15, 0.25), transparent 45%),
+        linear-gradient(110deg, #050505 10%, #160606 55%, #210707 100%);
+    color: #ffffff;
+    border-top: 1px solid rgba(255, 159, 28, 0.15);
+}
+
+.footer-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 10% 80%, rgba(255, 159, 28, 0.05), transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(255, 71, 87, 0.08), transparent 30%);
+    pointer-events: none;
+}
+
+/* Footer Headings */
+
+.footer-section h3 {
+    color: #ff9f1c;
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.footer-section h4 {
+    position: relative;
+    display: inline-block;
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 750;
+    margin-bottom: 22px;
+}
+
+.footer-section h4::after {
+    content: "";
+    display: block;
+    width: 35px;
+    height: 3px;
+    margin-top: 9px;
+    border-radius: 5px;
+    background: #ff9f1c;
+}
+
+/* Footer Paragraphs */
+
+.footer-section p {
+    color: #bdb3b3;
+    font-size: 0.92rem;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+/* Footer Links */
+
+.footer-section a {
+    display: inline-block;
+    color: #bdb3b3;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-section a:hover {
+    color: #ff9f1c;
+    transform: translateX(4px);
+    text-decoration: none;
+}
+
+.footer-section a:focus-visible {
+    outline: 2px solid #ff9f1c;
+    outline-offset: 4px;
+}
+
+/* Footer Lists */
+
+.footer-section ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 12px;
+}
+
+/* Footer Divider */
+
+.footer-section hr {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin: 45px 0 22px;
+}
+
+/* Copyright */
+
+.copyright {
+    text-align: center;
+    margin-bottom: 0;
+    color: #8f8585 !important;
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+/* Responsive Footer */
+
+@media (max-width: 768px) {
+    .footer-section {
+        padding: 60px 20px 22px;
+    }
+
+    .footer-section h3 {
+        font-size: 1.45rem;
+    }
+
+    .footer-section hr {
+        margin: 30px 0 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-section {
+        padding: 50px 18px 20px;
+    }
+
+    .footer-section h3 {
+        font-size: 1.35rem;
+    }
+
+    .footer-section h4 {
+        font-size: 1rem;
+    }
+
+    .footer-section p,
+    .footer-section a {
+        font-size: 0.88rem;
+    }
+
+    .footer-section hr {
+        margin: 25px 0 18px;
+    }
+
+    .copyright {
+        font-size: 0.78rem;
+    }
+}
+
+
+/* ==========================================
+   7. ZaikaGo Footer Enhancements
+   ========================================== */
+
+.footer-brand {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #ff9f1c !important;
+    font-size: 1.9rem !important;
+    font-weight: 850;
+    text-decoration: none;
+}
+
+.footer-brand span {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.footer-brand:hover span {
+    transform: rotate(-12deg) scale(1.1);
+}
+
+.footer-description {
+    max-width: 370px;
+}
+
+.footer-tagline {
+    color: #ffb443;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+.footer-links li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-contact li {
+    margin-bottom: 16px;
+}
+
+.footer-contact li>span:first-child {
+    flex-shrink: 0;
+    font-size: 1rem;
+}
+
+.footer-contact li>span:last-child {
+    color: #bdb3b3;
+    font-size: 0.92rem;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-bottom .copyright {
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-description {
+        max-width: 100%;
+    }
+}

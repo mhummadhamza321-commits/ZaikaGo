@@ -1,0 +1,613 @@
+/* ==========================================
+   1. Food Details Page
+========================================== */
+
+.food-details-page {
+    min-height: 100vh;
+    padding: 45px 20px 90px;
+    background: #080707;
+    color: #f8f8f8;
+}
+
+/* ==========================================
+   2. Back to Menu
+========================================== */
+
+.food-details-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 35px;
+    color: #ffb443;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.food-details-back-link span {
+    font-size: 1.3rem;
+}
+
+.food-details-back-link:hover {
+    color: #ffffff;
+}
+
+/* ==========================================
+   3. Product Section
+========================================== */
+
+.food-product-section {
+    padding: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 25px;
+    background: #100b0b;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================
+   4. Product Image
+========================================== */
+
+.food-details-image {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    overflow: hidden;
+    border: 1px solid #352323;
+    border-radius: 20px;
+    background: #1a1010;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.food-details-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.food-details-image:hover img {
+    transform: scale(1.06);
+}
+
+.food-details-category {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    padding: 9px 16px;
+    border: 1px solid rgba(255, 159, 28, 0.35);
+    border-radius: 30px;
+    background: rgba(8, 7, 7, 0.88);
+    color: #ffb443;
+    font-size: 0.82rem;
+    font-weight: 700;
+    backdrop-filter: blur(8px);
+}
+
+/* ==========================================
+   5. Product Information
+========================================== */
+
+.food-details-content {
+    padding: 10px 5px;
+}
+
+.food-details-eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: #ff9f1c;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.food-details-content h1 {
+    margin: 15px 0;
+    color: #ffffff;
+    font-size: clamp(2rem, 4vw, 2.9rem);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.food-details-description {
+    margin-bottom: 25px;
+    color: #aaa2a2;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   6. Availability
+========================================== */
+
+.food-availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 15px;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.availability-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.food-availability.available {
+    color: #4ade80;
+}
+
+.food-availability.available .availability-dot {
+    background: #4ade80;
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+}
+
+.food-availability.unavailable {
+    color: #ff7777;
+}
+
+.food-availability.unavailable .availability-dot {
+    background: #ff7777;
+}
+
+/* ==========================================
+   7. Price Details
+========================================== */
+
+.food-price-details {
+    display: flex;
+    align-items: stretch;
+    gap: 15px;
+    margin: 28px 0;
+}
+
+.food-unit-price,
+.food-total-price {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid #352727;
+    border-radius: 13px;
+    background: #171010;
+}
+
+.food-unit-price span,
+.food-total-price span {
+    color: #a99e9e;
+    font-size: 0.8rem;
+}
+
+.food-unit-price strong {
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.food-total-price strong {
+    color: #ffb443;
+    font-size: 1.3rem;
+    font-weight: 900;
+}
+
+/* ==========================================
+   8. Quantity Selector
+========================================== */
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.quantity-label {
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 7px 12px;
+    border: 1px solid #493323;
+    border-radius: 11px;
+    background: #171010;
+}
+
+.quantity-controls button {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #ffb443;
+    font-size: 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quantity-controls button:not(:disabled):hover {
+    background: #ff9f1c;
+    color: #160d05;
+}
+
+.quantity-controls button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.quantity-controls span {
+    min-width: 22px;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* ==========================================
+   9. Add to Cart Button
+========================================== */
+
+.food-details-cart-button {
+    width: 100%;
+    padding: 15px 22px;
+    border: 1px solid #ff9f1c;
+    border-radius: 11px;
+    background: #ff9f1c;
+    color: #160d05;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.food-details-cart-button:not(:disabled):hover {
+    border-color: #ffb443;
+    background: #ffb443;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 159, 28, 0.2);
+}
+
+.food-details-cart-button:disabled {
+    border-color: #514646;
+    background: #514646;
+    color: #c4baba;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   10. Added to Cart Message
+========================================== */
+
+.food-added-message {
+    margin-top: 16px;
+    padding: 12px 15px;
+    border: 1px solid rgba(74, 222, 128, 0.25);
+    border-radius: 9px;
+    background: rgba(74, 222, 128, 0.08);
+    color: #4ade80;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* ==========================================
+   11. Product Benefits
+========================================== */
+
+.food-details-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.food-details-benefits div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.food-details-benefits div span {
+    font-size: 1.35rem;
+}
+
+.food-details-benefits p {
+    margin: 0;
+    color: #aaa2a2;
+    font-size: 0.82rem;
+}
+
+/* ==========================================
+   12. Related Foods Section
+========================================== */
+
+.related-foods-section {
+    margin-top: 85px;
+    padding-top: 55px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.related-foods-heading {
+    margin-bottom: 38px;
+    text-align: center;
+}
+
+.related-foods-heading>span {
+    color: #ff9f1c;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.related-foods-heading h2 {
+    margin: 12px 0;
+    color: #ffffff;
+    font-size: 2.3rem;
+    font-weight: 900;
+}
+
+.related-foods-heading h2 span {
+    color: #ff9f1c;
+}
+
+.related-foods-heading p {
+    color: #aaa2a2;
+    font-size: 0.95rem;
+}
+
+/* ==========================================
+   13. Related Food Cards
+========================================== */
+
+.related-food-card {
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid #302020;
+    border-radius: 16px;
+    background: #130d0d;
+    transition: all 0.3s ease;
+}
+
+.related-food-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 159, 28, 0.5);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.related-food-image {
+    display: block;
+    height: 190px;
+    overflow: hidden;
+    background: #211515;
+}
+
+.related-food-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.related-food-card:hover .related-food-image img {
+    transform: scale(1.07);
+}
+
+.related-food-content {
+    display: flex;
+    flex-direction: column;
+    padding: 17px;
+}
+
+.related-food-content h3 {
+    min-height: 48px;
+    margin-bottom: 10px;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.related-food-content>strong {
+    margin-bottom: 15px;
+    color: #ffb443;
+    font-size: 1.1rem;
+}
+
+.related-food-button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #493323;
+    border-radius: 8px;
+    background: #211515;
+    color: #ffb443;
+    font-size: 0.87rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.related-food-button:hover {
+    border-color: #ff9f1c;
+    background: #ff9f1c;
+    color: #160d05;
+}
+
+/* ==========================================
+   14. Loading & Error States
+========================================== */
+
+.food-details-state {
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 15px;
+    text-align: center;
+}
+
+.food-details-state h3 {
+    margin: 15px 0 8px;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.food-details-state p {
+    color: #aaa2a2;
+}
+
+.food-details-state-icon {
+    font-size: 3.5rem;
+}
+
+.food-details-loader {
+    width: 48px;
+    height: 48px;
+    border: 4px solid #352727;
+    border-top-color: #ff9f1c;
+    border-radius: 50%;
+    animation: food-details-spin 0.8s linear infinite;
+}
+
+@keyframes food-details-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.food-details-back-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 22px;
+    border-radius: 9px;
+    background: #ff9f1c;
+    color: #160d05;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.food-details-back-button:hover {
+    background: #ffb443;
+    color: #160d05;
+}
+
+/* ==========================================
+   15. Accessibility
+========================================== */
+
+.food-details-page button:focus-visible,
+.food-details-page a:focus-visible {
+    outline: 3px solid rgba(255, 159, 28, 0.55);
+    outline-offset: 4px;
+}
+
+/* ==========================================
+   16. Responsive Design
+========================================== */
+
+@media (max-width: 991px) {
+    .food-product-section {
+        padding: 25px;
+    }
+
+    .food-details-image {
+        height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .food-details-page {
+        padding: 30px 15px 65px;
+    }
+
+    .food-product-section {
+        padding: 18px;
+    }
+
+    .food-details-image {
+        height: 330px;
+    }
+
+    .food-details-content h1 {
+        font-size: 2.1rem;
+    }
+
+    .related-foods-section {
+        margin-top: 60px;
+        padding-top: 40px;
+    }
+
+    .related-foods-heading h2 {
+        font-size: 1.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .food-details-page {
+        padding: 25px 12px 50px;
+    }
+
+    .food-product-section {
+        padding: 13px;
+        border-radius: 17px;
+    }
+
+    .food-details-image {
+        height: 260px;
+        border-radius: 14px;
+    }
+
+    .food-details-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .food-details-description {
+        font-size: 0.92rem;
+    }
+
+    .food-price-details {
+        gap: 9px;
+    }
+
+    .food-unit-price,
+    .food-total-price {
+        padding: 12px 10px;
+    }
+
+    .food-unit-price strong,
+    .food-total-price strong {
+        font-size: 1.05rem;
+    }
+
+    .quantity-selector {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .food-details-benefits {
+        gap: 15px;
+    }
+
+    .related-foods-heading h2 {
+        font-size: 1.65rem;
+    }
+
+    .related-food-image {
+        height: 200px;
+    }
+}

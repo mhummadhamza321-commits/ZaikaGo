@@ -1,0 +1,282 @@
+/* ==========================================================================
+   ZaikaGo Premium Black & Orange Navbar Styles
+   ========================================================================== */
+
+:root {
+    --zg-bg-dark: #121212;
+    --zg-bg-surface: #1e1e1e;
+    --zg-bg-hover: #2a2a2a;
+    --zg-orange-primary: #ff6b00;
+    --zg-orange-hover: #ff8800;
+    --zg-orange-glow: rgba(255, 107, 0, 0.3);
+    --zg-text-main: #f5f5f5;
+    --zg-text-muted: #a0a0a0;
+    --zg-border-color: rgba(255, 255, 255, 0.08);
+    --zg-transition-fast: 0.25s ease;
+    --zg-radius-sm: 6px;
+    --zg-radius-pill: 50px;
+}
+
+/* Base Navbar Container */
+.zg-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--zg-bg-dark);
+    border-bottom: 1px solid var(--zg-border-color);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.zg-navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.875rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Brand Logo */
+.zg-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--zg-text-main);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    transition: transform var(--zg-transition-fast);
+}
+
+.zg-brand:hover {
+    transform: scale(1.02);
+}
+
+.zg-brand span:not(.zg-brand-icon) {
+    color: var(--zg-orange-primary);
+}
+
+.zg-brand-icon {
+    font-size: 1.4rem;
+    margin-left: 2px;
+    filter: drop-shadow(0 0 8px var(--zg-orange-glow));
+}
+
+/* Toggle Button (Mobile) */
+.zg-menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--zg-border-color);
+    color: var(--zg-text-main);
+    font-size: 1.5rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--zg-radius-sm);
+    cursor: pointer;
+    transition: background-color var(--zg-transition-fast), border-color var(--zg-transition-fast);
+}
+
+.zg-menu-toggle:hover {
+    background-color: var(--zg-bg-hover);
+    border-color: var(--zg-orange-primary);
+}
+
+/* Main Navigation & Layout */
+.zg-nav-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    margin-left: 3rem;
+}
+
+.zg-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+}
+
+/* Nav Links */
+.zg-nav-link {
+    position: relative;
+    color: var(--zg-text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 0;
+    transition: color var(--zg-transition-fast);
+}
+
+.zg-nav-link:hover {
+    color: var(--zg-text-main);
+}
+
+.zg-nav-link.active {
+    color: var(--zg-orange-primary);
+    font-weight: 600;
+}
+
+.zg-nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--zg-orange-primary);
+    border-radius: 2px;
+    box-shadow: 0 0 8px var(--zg-orange-glow);
+}
+
+/* Right Side Actions */
+.zg-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+/* Shopping Cart Badge */
+.zg-cart-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background-color: var(--zg-bg-surface);
+    border: 1px solid var(--zg-border-color);
+    border-radius: 50%;
+    color: var(--zg-text-main);
+    text-decoration: none;
+    transition: all var(--zg-transition-fast);
+}
+
+.zg-cart-link:hover {
+    background-color: var(--zg-bg-hover);
+    border-color: var(--zg-orange-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.zg-cart-icon {
+    font-size: 1.1rem;
+}
+
+.zg-cart-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: linear-gradient(135deg, var(--zg-orange-hover), var(--zg-orange-primary));
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    min-width: 20px;
+    height: 20px;
+    border-radius: var(--zg-radius-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    border: 2px solid var(--zg-bg-dark);
+    box-shadow: 0 2px 6px var(--zg-orange-glow);
+}
+
+/* Auth Buttons & Links */
+.zg-login-link {
+    color: var(--zg-text-main);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 0.75rem;
+    transition: color var(--zg-transition-fast);
+}
+
+.zg-login-link:hover {
+    color: var(--zg-orange-primary);
+}
+
+.zg-auth-button {
+    background: linear-gradient(135deg, var(--zg-orange-primary), #e05d00);
+    color: #ffffff;
+    border: none;
+    outline: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.55rem 1.4rem;
+    border-radius: var(--zg-radius-pill);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--zg-transition-fast);
+    box-shadow: 0 4px 14px var(--zg-orange-glow);
+}
+
+.zg-auth-button:hover {
+    background: linear-gradient(135deg, var(--zg-orange-hover), var(--zg-orange-primary));
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(255, 107, 0, 0.45);
+}
+
+.zg-auth-button:active {
+    transform: translateY(0);
+}
+
+/* Responsive Mobile Styling */
+@media (max-width: 768px) {
+    .zg-menu-toggle {
+        display: block;
+    }
+
+    .zg-nav-content {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+        background-color: var(--zg-bg-surface);
+        border-bottom: 1px solid var(--zg-border-color);
+        padding: 1.5rem;
+        margin-left: 0;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        visibility: hidden;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .zg-nav-content.show {
+        max-height: 400px;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .zg-nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 1rem;
+    }
+
+    .zg-nav-link {
+        width: 100%;
+        font-size: 1.05rem;
+        padding: 0.5rem 0;
+    }
+
+    .zg-nav-link.active::after {
+        display: none;
+    }
+
+    .zg-nav-actions {
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 1rem;
+        border-top: 1px solid var(--zg-border-color);
+    }
+}

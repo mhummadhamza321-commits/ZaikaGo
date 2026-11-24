@@ -1,0 +1,235 @@
+.login-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  background: radial-gradient(circle at 10% 10%, #fff0df 0, transparent 35%), #fffaf5;
+
+  .login-layout {
+    width: 100%;
+    max-width: 1050px;
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 64px;
+
+    @media (max-width: 800px) {
+      max-width: 480px;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+
+  .login-brand {
+    padding: 24px 0;
+
+    @media (max-width: 800px) {
+      padding: 0;
+    }
+
+    h2 {
+      max-width: 480px;
+      margin-bottom: 18px;
+      color: #222;
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+
+      @media (max-width: 800px) {
+        font-size: 30px;
+      }
+    }
+  }
+
+  .login-logo {
+    display: inline-block;
+    font-size: 34px;
+    font-weight: 850;
+    letter-spacing: -1.5px;
+    color: #252525;
+
+    span {
+      color: #f47721;
+    }
+  }
+
+  .login-eyebrow,
+  .login-welcome {
+    color: #f47721;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .login-eyebrow {
+    margin-top: 42px;
+    margin-bottom: 14px;
+
+    @media (max-width: 800px) {
+      margin-top: 22px;
+    }
+  }
+
+  .login-welcome {
+    margin-bottom: 10px;
+  }
+
+  .login-description {
+    max-width: 420px;
+    color: #737373;
+    font-size: 16px;
+    line-height: 1.8;
+
+    @media (max-width: 800px) {
+      display: none;
+    }
+  }
+
+  .login-perks {
+    display: grid;
+    gap: 12px;
+    margin-top: 28px;
+    color: #444;
+    font-size: 14px;
+    font-weight: 600;
+
+    @media (max-width: 800px) {
+      display: none;
+    }
+  }
+
+  .login-card {
+    width: 100%;
+    padding: 40px;
+    border: 1px solid #f0e8df;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 20px 60px rgba(75, 45, 20, 0.09);
+
+    @media (max-width: 800px) {
+      padding: 28px 22px;
+    }
+
+    .form-label {
+      margin-bottom: 8px;
+      color: #353535;
+      font-size: 14px;
+      font-weight: 650;
+    }
+  }
+
+  .register-card {
+    max-width: 480px;
+    justify-self: center;
+
+    .login-card-heading {
+      margin-bottom: 24px;
+    }
+
+    .mb-3,
+    .mb-4 {
+      margin-bottom: 16px !important;
+    }
+
+    .login-input {
+      min-height: 46px;
+    }
+
+    @media (max-width: 800px) {
+      max-width: 100%;
+    }
+  }
+
+  .login-card-heading {
+    margin-bottom: 30px;
+
+    h1 {
+      margin-bottom: 10px;
+      color: #222;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    >p:last-child {
+      margin-bottom: 0;
+      color: #777;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  }
+
+  .login-input {
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 1px solid #e7e1da;
+    border-radius: 10px;
+    background: #fffdfa;
+    font-size: 14px;
+
+    &:focus {
+      border-color: #f47721;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(244, 119, 33, 0.12);
+    }
+  }
+
+  .login-button {
+    width: 100%;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #f47721;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 750;
+    transition: background 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: #df6414;
+      transform: translateY(-1px);
+    }
+  }
+
+  .login-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 28px 0 18px;
+    color: #999;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #eee8e1;
+    }
+  }
+
+  .login-register {
+    margin: 0;
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+
+    a {
+      color: #e86c19;
+      font-weight: 750;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
