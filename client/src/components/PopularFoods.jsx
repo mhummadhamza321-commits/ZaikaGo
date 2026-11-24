@@ -1,8 +1,7 @@
-
 import { useEffect, useState } from "react";
-import axios from "axios";
 import { Link } from "react-router-dom";
 
+import api from "../utils/api";
 import FoodCard from "./FoodCard";
 import localImages from "../utils/foodImages";
 
@@ -23,9 +22,7 @@ function PopularFoods() {
     useEffect(() => {
         const getFoods = async () => {
             try {
-                const response = await axios.get(
-                    "http://localhost:5000/api/food"
-                );
+                const response = await api.get("/food");
 
                 const allFoods = response.data.foods.map((food) => ({
                     ...food,

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
+import api from "../utils/api";
 import "./MyOrders.css";
 
 function MyOrders() {
@@ -18,14 +18,11 @@ function MyOrders() {
                     return;
                 }
 
-                const response = await axios.get(
-                    "http://localhost:5000/api/order/my-orders",
-                    {
-                        headers: {
-                            Authorization: `Bearer ${token}`
-                        }
+                const response = await api.get("/order/my-orders", {
+                    headers: {
+                        Authorization: `Bearer ${token}`
                     }
-                );
+                });
 
                 setOrders(response.data.orders || []);
 

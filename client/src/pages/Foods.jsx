@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect, useMemo, useContext } from "react";
 import { useSearchParams, Link } from "react-router-dom";
-import axios from "axios";
+import api from "../utils/api";
 import { CartContext } from "../context/CartContext";
 import localImages from "../utils/foodImages";
 import "./Foods.css";
@@ -27,9 +27,7 @@ function Foods() {
     useEffect(() => {
         const getFoods = async () => {
             try {
-                const response = await axios.get(
-                    "http://localhost:5000/api/food"
-                );
+                const response = await api.get("/food");
 
                 const foodsList = response.data?.foods || [];
 

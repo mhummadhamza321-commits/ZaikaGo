@@ -1,10 +1,9 @@
-
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import api from "../utils/api";
 import "./Profile.css";
 
-const API_URL = "http://localhost:5000/api";
 
 const EMPTY_ADDRESS = {
     address: "",
@@ -111,23 +110,15 @@ function Profile() {
                     throw new Error("Please log in again to view your orders.");
                 }
 
-                const response = await fetch(
-                    `${API_URL}/order/my-orders`,
-                    {
-                        headers: {
-                            Authorization: `Bearer ${token}`,
-                        },
-                        signal: controller.signal,
-                    }
-                );
+                const response = await api.get("/order/my-orders", {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                    signal: controller.signal,
+                });
 
-                if (!response.ok) {
-                    throw new Error("Unable to load your order information.");
-                }
-
-                const data = await response.json();
-                const customerOrders = Array.isArray(data.orders)
-                    ? data.orders
+                const customerOrders = Array.isArray(response.data.orders)
+                    ? response.data.orders
                     : [];
 
                 setOrders(
@@ -138,8 +129,15 @@ function Profile() {
                     )
                 );
             } catch (error) {
-                if (error.name !== "AbortError") {
-                    setOrdersError(error.message || "Something went wrong.");
+                if (
+                    error.name !== "AbortError" &&
+                    error.code !== "ERR_CANCELED"
+                ) {
+                    setOrdersError(
+                        error.response?.data?.message ||
+                        error.message ||
+                        "Something went wrong."
+                    );
                 }
             } finally {
                 if (!controller.signal.aborted) {

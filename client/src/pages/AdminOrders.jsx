@@ -1,6 +1,5 @@
-
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../utils/api";
 import { useAuth } from "../context/AuthContext";
 import "./AdminOrders.css";
 
@@ -13,7 +12,7 @@ function AdminOrders() {
     const [successMessage, setSuccessMessage] = useState("");
     const [updatingOrderId, setUpdatingOrderId] = useState(null);
 
-    const API_URL = "http://localhost:5000/api/order";
+    const API_URL = "/order";
 
     const statuses = [
         "Pending",
@@ -35,7 +34,7 @@ function AdminOrders() {
                 setLoading(true);
                 setErrorMessage("");
 
-                const response = await axios.get(API_URL, {
+                const response = await api.get(API_URL, {
                     headers: {
                         Authorization: `Bearer ${token}`,
                     },
@@ -66,7 +65,7 @@ function AdminOrders() {
             setErrorMessage("");
             setSuccessMessage("");
 
-            const response = await axios.put(
+            const response = await api.put(
                 `${API_URL}/${orderId}`,
                 { status },
                 {

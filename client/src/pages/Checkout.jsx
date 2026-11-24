@@ -1,7 +1,7 @@
 
 import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
+import api from "../utils/api";
 import { CartContext } from "../context/CartContext";
 import "./Checkout.css";
 
@@ -87,8 +87,8 @@ function Checkout() {
         try {
             setIsSubmitting(true);
 
-            const response = await axios.post(
-                "http://localhost:5000/api/order",
+            const response = await api.post(
+                "/order",
                 formData,
                 {
                     headers: {

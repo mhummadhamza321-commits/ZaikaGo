@@ -1,7 +1,6 @@
-
 import { useEffect, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
+import api from "../utils/api";
 import { useAuth } from "../context/AuthContext";
 import "./AdminDashboard.css";
 
@@ -20,7 +19,7 @@ function AdminDashboard() {
     const [refreshing, setRefreshing] = useState(false);
     const [errorMessage, setErrorMessage] = useState("");
 
-    const API_URL = "http://localhost:5000/api/order";
+    const API_URL = "/order";
 
     const currency = new Intl.NumberFormat("en-PK", {
         style: "currency",
@@ -61,13 +60,13 @@ function AdminDashboard() {
                 dailyStatsResponse,
                 ordersResponse,
             ] = await Promise.all([
-                axios.get(`${API_URL}/stats`, { headers }),
-                axios.get(`${API_URL}/revenue`, { headers }),
-                axios.get(`${API_URL}/today-revenue`, { headers }),
-                axios.get(`${API_URL}/best-selling-foods`, { headers }),
-                axios.get(`${API_URL}/revenue-by-status`, { headers }),
-                axios.get(`${API_URL}/daily-order-stats`, { headers }),
-                axios.get(`${API_URL}`, { headers }),
+                api.get(`${API_URL}/stats`, { headers }),
+                api.get(`${API_URL}/revenue`, { headers }),
+                api.get(`${API_URL}/today-revenue`, { headers }),
+                api.get(`${API_URL}/best-selling-foods`, { headers }),
+                api.get(`${API_URL}/revenue-by-status`, { headers }),
+                api.get(`${API_URL}/daily-order-stats`, { headers }),
+                api.get(`${API_URL}`, { headers }),
             ]);
 
             setStats(statsResponse.data);
@@ -414,7 +413,7 @@ function AdminDashboard() {
                                             className="admin-daily-bar"
                                             style={{
                                                 height: `${(item.totalOrders /
-                                                        maxDailyOrders) * 100
+                                                    maxDailyOrders) * 100
                                                     }%`,
                                             }}
                                         />
@@ -531,7 +530,7 @@ function AdminDashboard() {
                                             className="admin-revenue-bar"
                                             style={{
                                                 width: `${(item.totalRevenue /
-                                                        maxStatusRevenue) * 100
+                                                    maxStatusRevenue) * 100
                                                     }%`,
                                             }}
                                         />

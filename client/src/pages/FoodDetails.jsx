@@ -1,6 +1,6 @@
 
 import { useEffect, useState, useContext } from "react";
-import axios from "axios";
+import api from "../utils/api";
 import { useParams, Link } from "react-router-dom";
 import { CartContext } from "../context/CartContext";
 import "./FoodDetails.css";
@@ -30,9 +30,7 @@ function FoodDetails() {
                 setQuantity(1);
                 setAddedMessage("");
 
-                const response = await axios.get(
-                    `http://localhost:5000/api/food/${id}`
-                );
+                const response = await api.get(`/food/${id}`);
 
                 const foodData = response.data.food;
 
@@ -55,9 +53,7 @@ function FoodDetails() {
                 // Related foods are optional.
                 // Their failure should not prevent the main product from loading.
                 try {
-                    const foodsResponse = await axios.get(
-                        "http://localhost:5000/api/food"
-                    );
+                    const foodsResponse = await api.get("/food");
 
                     const allFoods = foodsResponse.data.foods || [];
 

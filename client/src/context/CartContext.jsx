@@ -1,16 +1,20 @@
 import localImages from "../utils/foodImages";
 import { createContext, useEffect, useRef, useState } from "react";
-import axios from "axios";
+import api from "../utils/api";
 
 export const CartContext = createContext();
 
-const API_BASE = "http://localhost:5000/api/cart";
-const VITE_ORIGIN = "http://localhost:5173";
+const API_BASE = "/cart";
+
+const VITE_ORIGIN = (
+    import.meta.env.VITE_FRONTEND_URL || window.location.origin
+).replace(/\/+$/, "");
 
 const resolveImageUrl = (image) => {
     if (!image) return "";
     if (/^https?:\/\//i.test(image)) return image;
-    return `${VITE_ORIGIN}${image}`;
+    const normalizedPath = image.startsWith("/") ? image : `/${image}`;
+    return `${VITE_ORIGIN}${normalizedPath}`;
 };
 
 export function CartProvider({ children }) {
@@ -42,7 +46,7 @@ export function CartProvider({ children }) {
                 return;
             }
 
-            const response = await axios.get(API_BASE, { headers });
+            const response = await api.get(API_BASE, { headers });
 
             const formattedCart = response.data.cart.map((item) => ({
                 ...item.food,
@@ -65,13 +69,12 @@ export function CartProvider({ children }) {
         fetchCart();
     }, []);
 
-
     const addToCart = async (food, quantity = 1) => {
         try {
             const headers = authHeaders();
             if (!headers) return;
 
-            await axios.post(
+            await api.post(
                 API_BASE,
                 {
                     food: food._id,
@@ -90,7 +93,6 @@ export function CartProvider({ children }) {
         }
     };
 
-
     const increaseQuantity = async (cartId) => {
         try {
             const headers = authHeaders();
@@ -103,7 +105,7 @@ export function CartProvider({ children }) {
 
             const newQuantity = current.quantity + 1;
 
-            await axios.put(
+            await api.put(
                 `${API_BASE}/${cartId}`,
                 { quantity: newQuantity },
                 { headers }
@@ -138,14 +140,14 @@ export function CartProvider({ children }) {
             const newQuantity = current.quantity - 1;
 
             if (newQuantity <= 0) {
-                await axios.delete(`${API_BASE}/${cartId}`, { headers });
+                await api.delete(`${API_BASE}/${cartId}`, { headers });
                 setCartItems((prev) =>
                     prev.filter((item) => item.cartId !== cartId)
                 );
                 return;
             }
 
-            await axios.put(
+            await api.put(
                 `${API_BASE}/${cartId}`,
                 { quantity: newQuantity },
                 { headers }
@@ -172,7 +174,7 @@ export function CartProvider({ children }) {
             const headers = authHeaders();
             if (!headers) return;
 
-            await axios.delete(`${API_BASE}/${cartId}`, { headers });
+            await api.delete(`${API_BASE}/${cartId}`, { headers });
 
             setCartItems((prev) =>
                 prev.filter((item) => item.cartId !== cartId)
