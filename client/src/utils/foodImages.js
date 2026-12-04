@@ -23,7 +23,7 @@ import frenchFriesImg from "../assets/images/french-fries.jpg";
 
 // Drinks
 import pepsiImg from "../assets/images/pepsi.jpg";
-import sevenUpImg from "../assets/images/7up.jpg";
+import sevenUpImg from "../assets/images/7Up.jpg";
 import freshLimeImg from "../assets/images/fresh-lime.jpg";
 import mangoShakeImg from "../assets/images/mango-shake.jpg";
 import chocolateShakeImg from "../assets/images/chocolate-shake.jpg";
