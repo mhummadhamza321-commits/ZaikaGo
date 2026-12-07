@@ -1,27 +1,47 @@
-# 🍔 ZaikaGo — MERN Food Delivery App
+# 🍔 ZaikaGo — MERN Food Delivery Application
 
-ZaikaGo is a full-stack food delivery web application built using the MERN stack. It provides customers with a convenient food ordering experience and administrators with tools to manage food items and customer orders.
+ZaikaGo is a full-stack food delivery web application built with the MERN stack. It provides customers with an intuitive food ordering experience and administrators with tools to manage food items, monitor orders, and track business statistics.
+
+## 🌐 Live Demo
+
+- **Frontend:** https://zaikago-alpha.vercel.app
+- **Backend API:** https://zaika-go-chi.vercel.app
 
 ## ✨ Features
 
 ### Customer
-- User registration and login
+
+- User registration and authentication
 - Browse food items and categories
+- Search and filter food items
 - View food details
 - Add, update, and remove cart items
-- Secure checkout with Cash on Delivery
+- Automatic cart total calculation
+- Checkout with Cash on Delivery (COD)
 - Place food orders
-- View order history and track order status
-- Protected user routes
+- View order history and order status
+- Protected customer routes
 
 ### Admin
-- Admin dashboard
+
+- Admin authentication and role-based access control
+- Dashboard with order and revenue statistics
 - Manage food items
 - View and manage customer orders
 - Update order statuses
-- View order statistics
+- Monitor order and sales information
 
-## 🛠️ Tech Stack
+### Order Management
+
+Supported order statuses:
+
+- Pending
+- Preparing
+- Out for Delivery
+- Delivered
+- Cancelled
+
+## 🛠️ Technology Stack
 
 **Frontend**
 - React.js
@@ -40,10 +60,23 @@ ZaikaGo is a full-stack food delivery web application built using the MERN stack
 - JSON Web Tokens (JWT)
 - bcryptjs
 
-**Development Tools**
+**Database**
+- MongoDB Atlas
+
+**Deployment & Tools**
+- Vercel
 - Git and GitHub
 - Visual Studio Code
 - Postman
+
+## 🏗️ Project Architecture
+
+ZaikaGo follows a client-server architecture.
+
+- The React frontend communicates with the Express REST API using Axios.
+- The backend handles authentication, authorization, food, cart, and order operations.
+- MongoDB stores application data.
+- JWT-based authentication protects customer and administrator routes.
 
 ## 📁 Project Structure
 
@@ -68,6 +101,7 @@ ZaikaGo/
 │   └── server.js
 │
 ├── scripts/
+├── .gitignore
 └── README.md
 ```
 
@@ -75,18 +109,19 @@ ZaikaGo/
 
 ### Prerequisites
 
-- Node.js and npm
+- Node.js
+- npm
 - MongoDB database
 - Git
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/mhummadhamza321-commits/ZaikaGo.git
 cd ZaikaGo
 ```
 
-### 2. Set up the backend
+### 2. Configure the backend
 
 ```bash
 cd server
@@ -107,31 +142,63 @@ Start the backend:
 npm run dev
 ```
 
-### 3. Set up the frontend
+The backend will run locally at:
+
+`http://localhost:5000`
+
+### 3. Configure the frontend
 
 Open another terminal:
 
 ```bash
 cd client
 npm install
+```
+
+Create a `.env` file inside the `client` directory:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
-Open the local URL provided by Vite in your browser.
+Open the local URL provided by Vite.
 
 ## 🔐 Environment Variables
 
-Never commit your actual `.env` file, database credentials, or JWT secret to GitHub.
+| Variable | Location | Purpose |
+|---|---|---|
+| `MONGODB_URI` | Server | MongoDB connection string |
+| `JWT_SECRET` | Server | JWT signing secret |
+| `PORT` | Server | Backend port |
+| `VITE_API_URL` | Client | Backend API base URL |
 
-Use your own environment variable values when configuring the application.
+**Security:** Never commit actual environment files, database credentials, or JWT secrets to GitHub.
 
-## 💳 Payment Method
+## 💳 Payment Information
 
-The current application supports Cash on Delivery (COD). Online payment gateway integration is not included.
+The application currently supports Cash on Delivery (COD). Online payment gateway integration is not included.
+
+## 🚀 Deployment
+
+The application is deployed using Vercel:
+
+- Frontend: Vercel
+- Backend: Vercel
+- Database: MongoDB Atlas
+
+The production frontend communicates with the deployed backend API.
 
 ## 📌 Project Status
 
-Core customer and admin functionality has been implemented. GitHub publication and production deployment are in progress.
+**Deployed and operational.**
+
+Core customer and administrator workflows have been verified in production, including authentication, food browsing, cart management, checkout, order placement, and order status management.
 
 ## 👨‍💻 Developer
 
