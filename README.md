@@ -7,6 +7,23 @@ ZaikaGo is a full-stack food delivery web application built with the MERN stack.
 - **Frontend:** https://zaikago-alpha.vercel.app
 - **Backend API:** https://zaika-go-chi.vercel.app
 
+## 📸 Application Screenshots
+
+### Homepage
+![ZaikaGo Homepage](screenshots/homepage.png)
+
+### Explore Foods
+![Explore Foods](screenshots/foods.png)
+
+### Shopping Cart
+![Shopping Cart](screenshots/cart.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### Admin Order Management
+![Admin Orders](screenshots/admin-orders.png)
+
 ## ✨ Features
 
 ### Customer
